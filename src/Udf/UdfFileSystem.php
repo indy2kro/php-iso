@@ -128,12 +128,12 @@ final readonly class UdfFileSystem implements FileSystem
                 }
             }
 
-            if ($maps !== [] && $fileSet !== null) {
+            if ($fileSet !== null && $maps !== []) {
                 break;
             }
         }
 
-        if ($maps === [] || $fileSet === null) {
+        if ($fileSet === null || $maps === []) {
             throw new Exception('Incomplete UDF volume descriptor sequence');
         }
 
